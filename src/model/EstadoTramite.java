@@ -1,0 +1,14 @@
+package model;
+
+public enum EstadoTramite {
+    REGISTRADA,
+    EN_REVISION,
+    REQUISITOS_INCOMPLETOS,
+    PENDIENTE_PAGO,
+    PAGADA,
+    CITA_AGENDADA,
+    EN_EVALUACION,
+    APROBADA,
+    RECHAZADA,
+    REPROGRAMADA
+}
