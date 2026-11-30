@@ -1,26 +1,25 @@
 package model;
 
-public abstract class Evaluacion {
-    protected String folioEvaluacion;
-    protected double puntajeMinimo;
+public class EvaluacionTeorica extends Evaluacion {
+    private final int totalPreguntas;
+    private final int aciertos;
 
-    public Evaluacion() {
+    public EvaluacionTeorica(String folioEvaluacion, double puntajeMinimo, int totalPreguntas, int aciertos) {
+        super(folioEvaluacion, puntajeMinimo);
+        this.totalPreguntas = totalPreguntas;
+        this.aciertos = aciertos;
     }
 
-    public Evaluacion(String folioEvaluacion, double puntajeMinimo) {
-        this.folioEvaluacion = folioEvaluacion;
-        this.puntajeMinimo = puntajeMinimo;
+    @Override
+    public double obtenerCalificacion() {
+        if (totalPreguntas <= 0) {
+            return 0.0;
+        }
+        return (aciertos * 100.0) / totalPreguntas;
     }
 
-    public abstract boolean aprobo();
-
-    public abstract double obtenerCalificacion();
-
-    public String getFolioEvaluacion() {
-        return folioEvaluacion;
-    }
-
-    public double getPuntajeMinimo() {
-        return puntajeMinimo;
+    @Override
+    public boolean aprobo() {
+        return obtenerCalificacion() >= puntajeMinimo;
     }
 }

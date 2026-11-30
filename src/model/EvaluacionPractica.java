@@ -1,25 +1,23 @@
 package model;
 
-public class EvaluacionTeorica extends Evaluacion {
-    private final int totalPreguntas;
-    private final int aciertos;
+public class EvaluacionPractica extends Evaluacion {
+    private final int faltasLeves;
+    private final int faltasGraves;
 
-    public EvaluacionTeorica(String folioEvaluacion, double puntajeMinimo, int totalPreguntas, int aciertos) {
+    public EvaluacionPractica(String folioEvaluacion, double puntajeMinimo, int faltasLeves, int faltasGraves) {
         super(folioEvaluacion, puntajeMinimo);
-        this.totalPreguntas = totalPreguntas;
-        this.aciertos = aciertos;
+        this.faltasLeves = faltasLeves;
+        this.faltasGraves = faltasGraves;
     }
 
     @Override
     public double obtenerCalificacion() {
-        if (totalPreguntas <= 0) {
-            return 0.0;
-        }
-        return (aciertos * 100.0) / totalPreguntas;
+        double puntos = 100.0 - (faltasLeves * 5.0) - (faltasGraves * 25.0);
+        return Math.max(0.0, puntos);
     }
 
     @Override
     public boolean aprobo() {
-        return obtenerCalificacion() >= puntajeMinimo;
+        return faltasGraves == 0 && obtenerCalificacion() >= puntajeMinimo;
     }
 }
